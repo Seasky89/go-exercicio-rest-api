@@ -12,11 +12,12 @@ var (
 	err error
 )
 
-func ConnectDB() {
+func ConnectDB() *gorm.DB {
 	connString := "host=localhost user=root password=root dbname=root port=5432 sslmode=disable"
 
 	DB, err = gorm.Open(postgres.Open(connString))
 	if err != nil {
 		log.Panic("Erro ao conectar com o banco de dados")
 	}
+	return DB
 }
